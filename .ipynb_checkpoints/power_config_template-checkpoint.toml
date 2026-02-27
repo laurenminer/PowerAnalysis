@@ -1,0 +1,82 @@
+[power_analysis]
+
+# ============================================================================
+# SOLVER MODE: What parameter to calculate
+# ============================================================================
+# Options: "n" (sample size), "power" (statistical power), "effect_size"
+solve_for = "n"
+
+# ============================================================================
+# EFFECT SIZE (Cohen's d)
+# ============================================================================
+# This is the expected difference between groups, standardized by SD
+# Small effect: 0.2
+# Medium effect: 0.5
+# Large effect: 0.8
+# Set to null if solving for effect_size
+effect_size = 0.5
+
+# ============================================================================
+# SIGNIFICANCE LEVEL (α)
+# ============================================================================
+# Probability of Type I error (false positive)
+# Standard: 0.05 (5%)
+# Conservative: 0.01 (1%)
+alpha = 0.05
+
+# ============================================================================
+# DESIRED POWER (1 - β)
+# ============================================================================
+# Probability of detecting a true effect (avoiding Type II error)
+# Standard: 0.80 (80%)
+# High power: 0.90 (90%)
+# Set to null if solving for power
+power = 0.80
+
+# ============================================================================
+# TEST TYPE
+# ============================================================================
+# Options:
+#   "independent" - independent samples t-test (compare 2 groups)
+#   "paired" - paired t-test (same subjects before/after)
+#   "one_sample" - one-sample t-test (compare to a fixed value)
+test_type = "independent"
+
+# ============================================================================
+# ALTERNATIVE HYPOTHESIS
+# ============================================================================
+# Options:
+#   "two-sided" - H1: μ1 ≠ μ2 (default, most common)
+#   "greater" - H1: μ1 > μ2 (directional, one-tailed)
+#   "less" - H1: μ1 < μ2 (directional, one-tailed)
+alternative = "two-sided"
+
+# ============================================================================
+# SAMPLE SIZE (per group for independent, total for paired)
+# ============================================================================
+# Set to null if solving for sample size
+# Used when solve_for = "power" or solve_for = "effect_size"
+sample_size = null
+
+# ============================================================================
+# PATH TO DATA FILE
+# ============================================================================
+# Optional: path to your preliminary data (.csv, .json, etc.)
+# If provided, script can calculate observed effect size and post-hoc power
+# Examples:
+#   "data/preliminary_data.csv"
+#   "../BrightnessChecker/data/results.csv"
+#   null (if no data available yet)
+data_path = null
+
+# ============================================================================
+# OUTPUT SETTINGS
+# ============================================================================
+# Path to save results file
+output_file = "results.toml"
+
+# Generate power curve plot? (requires matplotlib)
+plot_output = "power_curve.png"
+
+# Verbose output to console
+verbose = true
