@@ -1,0 +1,14 @@
+cat > test_config.toml << 'EOF'
+[power_analysis]
+solve_for = "n"
+effect_size = 0.5
+alpha = 0.05
+power = 0.80
+test_type = "independent"
+alternative = "two-sided"
+sample_size = null
+data_path = "/store1/lauren/Tetramisole_Immobilized_Imaging/20260212_OfficialBrightnessCheck/tiffs/bgsub_simple/for_power_analysis/brightness_medians_top5.0pct.csv"
+output_file = "test_results.toml"
+plot_output = null
+verbose = true
+EOF

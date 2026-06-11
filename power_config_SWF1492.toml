@@ -1,5 +1,8 @@
 [power_analysis]
 
+# this accepts the SWF1492 median brightness from the top5% of pixels at laser power 25
+# this is the power analysis used for FSK imaging predictions and BlaC
+
 # ============================================================================
 # SOLVER MODE: What parameter to calculate
 # ============================================================================
@@ -49,14 +52,14 @@ test_type = "independent"
 #   "two-sided" - H1: μ1 ≠ μ2 (default, most common)
 #   "greater" - H1: μ1 > μ2 (directional, one-tailed)
 #   "less" - H1: μ1 < μ2 (directional, one-tailed)
-alternative = "two-sided"
+alternative = "greater"
 
 # ============================================================================
 # SAMPLE SIZE (per group for independent, total for paired)
 # ============================================================================
 # Set to null if solving for sample size
 # Used when solve_for = "power" or solve_for = "effect_size"
-sample_size = null
+#sample_size = null
 
 # ============================================================================
 # PATH TO DATA FILE
@@ -67,7 +70,7 @@ sample_size = null
 #   "data/preliminary_data.csv"
 #   "../BrightnessChecker/data/results.csv"
 #   null (if no data available yet)
-data_path = null
+data_path = "/store1/lauren/Tetramisole_Immobilized_Imaging/20260212_OfficialBrightnessCheck/tiffs/bgsub_simple/for_power_analysis/brightness_medians_top5.0pct.csv"
 
 # ============================================================================
 # OUTPUT SETTINGS

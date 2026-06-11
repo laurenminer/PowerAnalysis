@@ -56,7 +56,7 @@ alternative = "two-sided"
 # ============================================================================
 # Set to null if solving for sample size
 # Used when solve_for = "power" or solve_for = "effect_size"
-sample_size = null
+# sample_size = ""
 
 # ============================================================================
 # PATH TO DATA FILE
@@ -66,8 +66,8 @@ sample_size = null
 # Examples:
 #   "data/preliminary_data.csv"
 #   "../BrightnessChecker/data/results.csv"
-#   null (if no data available yet)
-data_path = null
+#   comment out if nothing
+# data_path =
 
 # ============================================================================
 # OUTPUT SETTINGS

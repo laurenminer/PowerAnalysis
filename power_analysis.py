@@ -10,7 +10,7 @@ import json
 import numpy as np
 from pathlib import Path
 from scipy import stats
-from statsmodels.stats.power import tt_ind_solve_power, tt_1samp_solve_power
+from statsmodels.stats.power import tt_ind_solve_power, tt_solve_power
 import warnings
 
 
@@ -181,7 +181,7 @@ def power_analysis(config_file: str) -> dict:
         elif test_type == "one_sample":
             # One-sample t-test
             if solve_for == "n":
-                n_needed = tt_1samp_solve_power(
+                n_needed = tt_solve_power(
                     effect_size=effect_size,
                     alpha=alpha,
                     power=power,
@@ -194,7 +194,7 @@ def power_analysis(config_file: str) -> dict:
                     print(f"{'=' * 70}")
             
             elif solve_for == "power":
-                power_result = tt_1samp_solve_power(
+                power_result = tt_solve_power(
                     effect_size=effect_size,
                     alpha=alpha,
                     nobs=sample_size,
@@ -207,7 +207,7 @@ def power_analysis(config_file: str) -> dict:
                     print(f"{'=' * 70}")
             
             elif solve_for == "effect_size":
-                effect_size_result = tt_1samp_solve_power(
+                effect_size_result = tt_solve_power(
                     effect_size=None,
                     alpha=alpha,
                     nobs=sample_size,
